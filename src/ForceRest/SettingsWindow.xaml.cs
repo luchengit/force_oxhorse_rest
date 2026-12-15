@@ -13,6 +13,7 @@ namespace ForceRest
         public SettingsWindow(BreakScheduler scheduler)
         {
             InitializeComponent();
+            Icon = AppIcon.GetSource();
             _scheduler = scheduler;
             LoadConfig();
         }

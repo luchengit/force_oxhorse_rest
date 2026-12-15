@@ -44,10 +44,10 @@
 
         <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
             <TextBlock Text="提前解除的数学题难度" VerticalAlignment="Center" Margin="0,0,6,0"/>
-            <ComboBox x:Name="ChallengeCombo" Width="180" Height="32">
-                <ComboBoxItem>普通（4位 × 4位）</ComboBoxItem>
-                <ComboBoxItem>困难（6位 × 6位）</ComboBoxItem>
-                <ComboBoxItem>地狱（6位 × 6位 × 4位）</ComboBoxItem>
+            <ComboBox x:Name="ChallengeCombo" Width="260" Height="32">
+                <ComboBoxItem>普通（幂末4位 · 2元同余 · 小矩阵）</ComboBoxItem>
+                <ComboBoxItem>困难（幂末6位 · 3元同余 · 特征值两位数）</ComboBoxItem>
+                <ComboBoxItem>地狱（幂末8位 · 4元同余 · 特征值三位数）</ComboBoxItem>
             </ComboBox>
         </StackPanel>
 

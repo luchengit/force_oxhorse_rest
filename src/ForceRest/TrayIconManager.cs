@@ -22,7 +22,7 @@ namespace ForceRest
             _icon = new NotifyIcon
             {
                 Text = "强制休息",
-                Icon = CreateIcon(),
+                Icon = LoadIcon(),
                 Visible = true
             };
 
@@ -58,7 +58,24 @@ namespace ForceRest
             _pauseItem.Text = enabled ? "暂停调度" : "恢复调度";
         }
 
-        private static Icon CreateIcon()
+        private static Icon LoadIcon()
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(Environment.ProcessPath))
+                {
+                    using var extracted = Icon.ExtractAssociatedIcon(Environment.ProcessPath);
+                    if (extracted != null) return (Icon)extracted.Clone();
+                }
+            }
+            catch
+            {
+                // 回退到绘制的默认图标
+            }
+            return CreateFallbackIcon();
+        }
+
+        private static Icon CreateFallbackIcon()
         {
             using var bmp = new Bitmap(32, 32);
             using (var g = Graphics.FromImage(bmp))
