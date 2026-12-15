@@ -70,8 +70,7 @@ namespace ForceRest
             long answer = (long)BigInteger.ModPow(baseNum, exp, mod);
 
             string q = $"求 {baseNum}^{exp} 的末 {digits} 位数字\n" +
-                       $"（普通计算器算不出，可用模运算反复平方法；直接输入末 {digits} 位，" +
-                       $"不足 {digits} 位有多少写多少）";
+                       $"（计算器精度不够，用模运算反复平方法；不足 {digits} 位有多少写多少）";
             return (q, answer);
         }
 
@@ -97,7 +96,7 @@ namespace ForceRest
                        $"    [  1    0  {-s2} ]\n" +
                        $"    [  0    1   {s1} ]\n" +
                        "求 A 的最大特征值\n" +
-                       "（提示：手算 det(A - λE) 得特征多项式，再因式分解）";
+                       "（手算 det(A - λE)，再因式分解）";
             return (q, r3);
         }
 
@@ -132,7 +131,7 @@ namespace ForceRest
 
             string q = "求最小正整数 x，同时满足：\n" +
                        string.Join("\n", parts) + "\n" +
-                       "（提示：中国剩余定理 CRT）";
+                       "（用中国剩余定理 CRT）";
             return (q, answer);
         }
     }

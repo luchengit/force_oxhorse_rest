@@ -32,12 +32,15 @@
             <Border Background="#22000000" CornerRadius="14" Padding="34,28"
                     MaxWidth="760" Margin="0,48,0,0">
                 <StackPanel>
-                    <TextBlock Text="有急事需要提前解除？先解开这道题"
+                    <TextBlock Text="如需要放弃休息，先解开这道题"
                                FontSize="18" Foreground="#90A4AE"
                                HorizontalAlignment="Center" Margin="0,0,0,14"/>
                     <TextBlock x:Name="QuestionText"
                                FontSize="32" FontWeight="SemiBold" Foreground="White"
-                               HorizontalAlignment="Center"/>
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               MaxWidth="680"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
                                 Margin="0,20,0,0">
                         <TextBox x:Name="AnswerBox"
