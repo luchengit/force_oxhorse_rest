@@ -21,7 +21,7 @@ namespace ForceRest
                 return;
             }
 
-            base.OnStartup();
+            base.OnStartup(e);
 
             var config = RestConfig.Load();
             _scheduler = new BreakScheduler(config);
