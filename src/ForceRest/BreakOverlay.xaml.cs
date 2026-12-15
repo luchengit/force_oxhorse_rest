@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
@@ -64,7 +65,45 @@ namespace ForceRest
                 return;
             }
             UpdateCountdown();
-            if (!IsActive) Activate();
+            UpdateTopmostState();
+        }
+
+        /// <summary>
+        /// 任务管理器在前台时主动让位（取消置顶、不抢焦点），
+        /// 保证急事时用户可以打开任务管理器结束本程序；任务管理器退出后自动恢复覆盖。
+        /// </summary>
+        private void UpdateTopmostState()
+        {
+            var hwnd = new WindowInteropHelper(this).Handle;
+            bool taskManagerForeground = IsTaskManagerForeground();
+
+            if (taskManagerForeground)
+            {
+                SetWindowPos(hwnd, HwndNotTopmost, 0, 0, 0, 0,
+                    SwpNoSize | SwpNoMove | SwpNoActivate);
+            }
+            else
+            {
+                SetWindowPos(hwnd, HwndTopmost, 0, 0, 0, 0,
+                    SwpNoSize | SwpNoMove | SwpNoActivate);
+                if (!IsActive) Activate();
+            }
+        }
+
+        private static bool IsTaskManagerForeground()
+        {
+            var fg = GetForegroundWindow();
+            if (fg == IntPtr.Zero) return false;
+            GetWindowThreadProcessId(fg, out uint pid);
+            try
+            {
+                using var proc = Process.GetProcessById((int)pid);
+                return string.Equals(proc.ProcessName, "Taskmgr", StringComparison.OrdinalIgnoreCase);
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         private void UpdateCountdown() =>
@@ -98,10 +137,26 @@ namespace ForceRest
         private const int GWL_EXSTYLE = -20;
         private const int WS_EX_TOOLWINDOW = 0x80;
 
+        private static readonly IntPtr HwndTopmost = new(-1);
+        private static readonly IntPtr HwndNotTopmost = new(-2);
+        private const uint SwpNoSize = 0x0001;
+        private const uint SwpNoMove = 0x0002;
+        private const uint SwpNoActivate = 0x0010;
+
         [DllImport("user32.dll")]
         private static extern int GetWindowLong(IntPtr hwnd, int index);
 
         [DllImport("user32.dll")]
         private static extern int SetWindowLong(IntPtr hwnd, int index, int newStyle);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetForegroundWindow();
+
+        [DllImport("user32.dll")]
+        private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
+
+        [DllImport("user32.dll")]
+        private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter,
+            int x, int y, int cx, int cy, uint flags);
     }
 }
