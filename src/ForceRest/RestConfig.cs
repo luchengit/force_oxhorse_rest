@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Text.Json;
+using System.Xml.Serialization;
 using Microsoft.Win32;
 
 namespace ForceRest
@@ -27,12 +27,7 @@ namespace ForceRest
         private static string Dir =>
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ForceRest");
 
-        private static string FilePath => Path.Combine(Dir, "config.json");
-
-        private static readonly JsonSerializerOptions JsonOptions = new()
-        {
-            WriteIndented = true
-        };
+        private static string FilePath => Path.Combine(Dir, "config.xml");
 
         public static RestConfig Load()
         {
@@ -40,8 +35,8 @@ namespace ForceRest
             {
                 if (File.Exists(FilePath))
                 {
-                    var json = File.ReadAllText(FilePath);
-                    return JsonSerializer.Deserialize<RestConfig>(json) ?? new RestConfig();
+                    using var fs = File.OpenRead(FilePath);
+                    return (RestConfig)new XmlSerializer(typeof(RestConfig)).Deserialize(fs);
                 }
             }
             catch
@@ -54,7 +49,8 @@ namespace ForceRest
         public void Save()
         {
             Directory.CreateDirectory(Dir);
-            File.WriteAllText(FilePath, JsonSerializer.Serialize(this, JsonOptions));
+            using var fs = File.Create(FilePath);
+            new XmlSerializer(typeof(RestConfig)).Serialize(fs, this);
         }
 
         public void ApplyAutoStart()
@@ -63,9 +59,9 @@ namespace ForceRest
             const string valueName = "ForceRest";
             using var key = Registry.CurrentUser.OpenSubKey(runKey, true);
             if (key == null) return;
-            if (AutoStart && !string.IsNullOrEmpty(Environment.ProcessPath))
+            if (AutoStart && !string.IsNullOrEmpty(AppPaths.ExePath))
             {
-                key.SetValue(valueName, $"\"{Environment.ProcessPath}\"");
+                key.SetValue(valueName, $"\"{AppPaths.ExePath}\"");
             }
             else
             {

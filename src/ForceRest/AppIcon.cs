@@ -16,9 +16,9 @@ namespace ForceRest
             if (_source != null) return _source;
             try
             {
-                if (!string.IsNullOrEmpty(Environment.ProcessPath))
+                if (!string.IsNullOrEmpty(AppPaths.ExePath))
                 {
-                    using var icon = System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath);
+                    using var icon = System.Drawing.Icon.ExtractAssociatedIcon(AppPaths.ExePath);
                     if (icon != null)
                     {
                         _source = Imaging.CreateBitmapSourceFromHIcon(

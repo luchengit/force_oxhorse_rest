@@ -62,9 +62,9 @@ namespace ForceRest
         {
             try
             {
-                if (!string.IsNullOrEmpty(Environment.ProcessPath))
+                if (!string.IsNullOrEmpty(AppPaths.ExePath))
                 {
-                    using var extracted = Icon.ExtractAssociatedIcon(Environment.ProcessPath);
+                    using var extracted = Icon.ExtractAssociatedIcon(AppPaths.ExePath);
                     if (extracted != null) return (Icon)extracted.Clone();
                 }
             }

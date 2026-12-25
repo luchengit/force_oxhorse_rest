@@ -24,7 +24,7 @@ namespace ForceRest
             _challenge = MathChallenge.Generate(config.ChallengeLevel);
             QuestionText.Text = _challenge.Question;
             // 矩阵等长题目用小一号字体
-            if (_challenge.Question.Contains('\n') || _challenge.Question.Length > 40)
+            if (_challenge.Question.IndexOf('\n') >= 0 || _challenge.Question.Length > 40)
                 QuestionText.FontSize = 22;
             UpdateCountdown();
 

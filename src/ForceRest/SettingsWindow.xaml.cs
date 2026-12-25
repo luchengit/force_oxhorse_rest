@@ -24,7 +24,7 @@ namespace ForceRest
             ModeCombo.SelectedIndex = c.Mode == ScheduleMode.Interval ? 0 : 1;
             IntervalBox.Text = c.IntervalMinutes.ToString();
             BreakBox.Text = Math.Max(1, Math.Max(1, c.BreakSeconds) / 60).ToString();
-            ChallengeCombo.SelectedIndex = Math.Clamp(c.ChallengeLevel, 0, 2);
+            ChallengeCombo.SelectedIndex = Math.Max(0, Math.Min(2, c.ChallengeLevel));
             EnabledCheck.IsChecked = c.Enabled;
             AutoStartCheck.IsChecked = c.AutoStart;
             TimesList.Items.Clear();
